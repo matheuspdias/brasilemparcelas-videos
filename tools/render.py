@@ -94,7 +94,7 @@ def main():
                     '-c', 'pcm_s16le', f'{out}/narracao.wav'], check=True)
     tmp = f'{out}/video.tmp.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{out}/video_mudo.mp4', '-i', f'{out}/narracao.wav',
-                    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+                    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                     '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, f'{out}/video.mp4')
     print('pronto:', f'{out}/video.mp4')

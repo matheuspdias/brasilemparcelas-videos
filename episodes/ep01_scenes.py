@@ -1,6 +1,14 @@
 """Ep01 — Seu carro vale menos do que a Tabela Fipe diz. Uma cena por fala (índice = fala em tts_in)."""
 from engine.base import *
 
+IMG = 'media/ep01/img/'
+CR = {k: None for k in ()}
+
+
+def cr(*names):
+    return credit_line('ep01', [n + '.jpg' for n in names])
+
+
 
 def s00(t, D):  # gancho: Fipe -2,4% vs venda real -9,3%
     im, d = canvas(DARK)
@@ -91,7 +99,8 @@ def s04(t, D):  # 21,4% = 1 em cada 5
 def s05(t, D):  # Dolphin Mini
     im, d = canvas(DARK)
     a = ease(t, 0, .6)
-    car(d, 200, 820 - (1 - a) * 40, 720, mix(DARK, (120, 170, 210), a), kind='hatch')
+    photo(im, IMG + 'dolphin_mini_3.jpg', (100, 180, 980, 860), zoom=1.0 + .05 * t / D, a=a)
+    photo_credit(d, cr('dolphin_mini_3') + ' · na Europa, Dolphin Surf')
     text(d, (1060, 300), 'BYD Dolphin Mini', font(76, 'ExtraBold'), CREAM, a=ease(t, .3, .8), bg=DARK)
     text(d, (1060, 400), 'elétrico · cerca de R$ 100 mil', font(44, 'Medium'), MUTED, a=ease(t, .5, 1), bg=DARK)
     b = ease(t, D * .45, D * .45 + .5)
@@ -126,13 +135,18 @@ def s07(t, D):  # descontos
         a = ease(t, t0, t0 + .5)
         y = 290 + i * 210
         rrect(d, (140, y, 1780, y + 170), 28, fill=mix(DARK, DARK2, a))
-        text(d, (200, y + 85), a_, font(52, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
+        tx = 200
+        if i < 2:
+            photo(im, IMG + ['outlander_0.jpg', 'compass_0.jpg'][i], (155, y + 15, 375, y + 155), radius=18, a=a,
+                  bg=DARK2)
+            tx = 410
+        text(d, (tx, y + 85), a_, font(52, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
         text(d, (1730, y + 85), b_, font(60, 'ExtraBold'), YELLOW if i < 2 else GREEN, anchor='rm', a=a, bg=DARK2)
     a = ease(t, D * .62, D * .62 + .5)
     text(d, (200, 960), 'primeira queda em seis anos (2025 → jun/2026)', font(34, 'Medium'), MUTED, a=a, bg=DARK)
     source(d, 'Auto Avaliar e Bright Consulting, via Itatiaia (mai–ago/2026)' if t < 0 else '', a=0)
-    text(d, (W - 80, H - 56), 'Fonte: Auto Avaliar e Bright Consulting, via Itatiaia', font(24, 'Medium'), MUTED,
-         anchor='ra', bg=DARK)
+    source(d, 'Auto Avaliar e Bright Consulting, via Itatiaia')
+    photo_credit(d, cr('outlander_0', 'compass_0'))
     return im
 
 
@@ -299,16 +313,19 @@ def s17(t, D):  # ranking 2025
     im, d = canvas(CREAM)
     text(d, (160, 140), 'Quem mais perdeu: modelos 2025', font(60, 'ExtraBold'), INK, a=ease(t, 0, .4), bg=CREAM)
     text(d, (160, 215), 'queda no preço negociado', font(36, 'Medium'), MUTED_L, a=ease(t, 0, .4), bg=CREAM)
-    rows = [('Toyota Corolla', 21.2), ('Volkswagen T-Cross', 20.9), ('Honda HR-V', 20.0)]
-    for i, (n_, v) in enumerate(rows):
+    rows = [('Toyota Corolla', 21.2, 'corolla_1'), ('Volkswagen T-Cross', 20.9, 'tcross_0'),
+            ('Honda HR-V', 20.0, 'hrv_0')]
+    for i, (n_, v, ph) in enumerate(rows):
         t0 = D * .3 + i * D * .2
         p = ease(t, t0, t0 + .8)
         y = 330 + i * 190
-        text(d, (160, y + 60), n_, font(52, 'Bold'), INK, anchor='lm', a=ease(t, t0, t0 + .3), bg=CREAM)
+        photo(im, IMG + ph + '.jpg', (160, y - 15, 360, y + 135), radius=18, a=ease(t, t0, t0 + .3), bg=CREAM)
+        text(d, (390, y + 60), n_, font(46, 'Bold'), INK, anchor='lm', a=ease(t, t0, t0 + .3), bg=CREAM)
         if p > 0:
-            rrect(d, (800, y + 10, 800 + 36 * v * p, y + 110), 20, fill=RED)
-            text(d, (820 + 36 * v * p, y + 60), '−' + number(v * p) + '%', font(60, 'DBlack'), RED, anchor='lm', bg=CREAM)
+            rrect(d, (900, y + 10, 900 + 32 * v * p, y + 110), 20, fill=RED)
+            text(d, (920 + 32 * v * p, y + 60), '−' + number(v * p) + '%', font(60, 'DBlack'), RED, anchor='lm', bg=CREAM)
     source(d, 'Auto Avaliar, via Itatiaia', bg=CREAM)
+    photo_credit(d, cr('corolla_1', 'tcross_0', 'hrv_0'), bg=CREAM)
     return im
 
 
@@ -316,7 +333,7 @@ def s18(t, D):  # quem comprou SUV em 2023
     im, d = canvas(DARK)
     text(d, (140, 130), 'Quem comprou SUV em 2023', font(60, 'ExtraBold'), CREAM, a=ease(t, 0, .4), bg=DARK)
     hdr = ease(t, .2, .6)
-    for x, h in [(140, 'Modelo'), (900, 'Pagou'), (1250, 'Fipe mar/2026'), (1640, 'Perda')]:
+    for x, h in [(360, 'Modelo'), (900, 'Pagou'), (1220, 'Fipe mar/2026'), (1590, 'Perda')]:
         text(d, (x, 260), h, font(34, 'SemiBold'), MUTED, a=hdr, bg=DARK)
     rows = [('BYD Song Plus', 'R$ 270 mil', 'R$ 164 mil', '−39%', D * .12),
             ('Jeep Compass', 'R$ 231 mil', 'R$ 156 mil', '−32%', D * .5)]
@@ -324,32 +341,36 @@ def s18(t, D):  # quem comprou SUV em 2023
         a = ease(t, t0, t0 + .5)
         y = 320 + i * 200
         rrect(d, (120, y, 1800, y + 160), 26, fill=mix(DARK, DARK2, a))
-        text(d, (160, y + 80), m, font(52, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
+        photo(im, IMG + ['songplus_0.jpg', 'compass_0.jpg'][i], (135, y + 15, 335, y + 145), radius=16, a=a, bg=DARK2)
+        text(d, (360, y + 80), m, font(48, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
         text(d, (900, y + 80), p_, font(48, 'SemiBold'), MUTED, anchor='lm', a=a, bg=DARK2)
-        text(d, (1250, y + 80), f_, font(48, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
-        text(d, (1640, y + 80), l_, font(60, 'DBlack'), RED, anchor='lm', a=a, bg=DARK2)
+        text(d, (1220, y + 80), f_, font(48, 'Bold'), CREAM, anchor='lm', a=a, bg=DARK2)
+        text(d, (1590, y + 80), l_, font(60, 'DBlack'), RED, anchor='lm', a=a, bg=DARK2)
     b = ease(t, D * .8, D * .8 + .5)
     text(d, (140, 820), 'Até os chineses desvalorizam quando a marca corta o preço do modelo novo',
          font(42, 'Bold'), YELLOW, a=b, bg=DARK)
     source(d, 'Motorshow (compra em 2023, Fipe de março de 2026)')
+    photo_credit(d, cr('songplus_0', 'compass_0'))
     return im
 
 
 def s19(t, D):  # Corolla Cross híbrido -18,7 metade
     im, d = canvas(CREAM)
     text(d, (160, 150), 'No mesmo período', font(60, 'ExtraBold'), INK, a=ease(t, 0, .4), bg=CREAM)
-    rows = [('BYD Song Plus', 39.1, RED), ('Toyota Corolla Cross híbrido', 18.7, GREEN_D)]
-    for i, (n_, v, col) in enumerate(rows):
+    rows = [('BYD Song Plus', 39.1, RED, 'songplus_0'), ('Toyota Corolla Cross híbrido', 18.7, GREEN_D, 'corollacross_3')]
+    for i, (n_, v, col, ph) in enumerate(rows):
         t0 = .3 + i * D * .3
         p = ease(t, t0, t0 + .8)
-        y = 330 + i * 230
-        text(d, (160, y), n_, font(48, 'Bold'), INK, a=ease(t, t0, t0 + .3), bg=CREAM)
+        y = 300 + i * 250
+        photo(im, IMG + ph + '.jpg', (160, y, 420, y + 170), radius=18, a=ease(t, t0, t0 + .3), bg=CREAM)
+        text(d, (450, y + 10), n_, font(44, 'Bold'), INK, a=ease(t, t0, t0 + .3), bg=CREAM)
         if p > 0:
-            rrect(d, (160, y + 80, 160 + 36 * v * p, y + 170), 20, fill=col)
-            text(d, (180 + 36 * v * p, y + 125), '−' + number(v * p) + '%', font(58, 'DBlack'), col, anchor='lm', bg=CREAM)
+            rrect(d, (450, y + 80, 450 + 30 * v * p, y + 160), 20, fill=col)
+            text(d, (470 + 30 * v * p, y + 120), '−' + number(v * p) + '%', font(58, 'DBlack'), col, anchor='lm', bg=CREAM)
     b = ease(t, D * .7, D * .7 + .4)
     text(d, (1760, 900), 'Metade', font(110, 'DBlack'), GREEN_D, anchor='rm', a=b, bg=CREAM)
     source(d, 'Motorshow', bg=CREAM)
+    photo_credit(d, cr('songplus_0', 'corollacross_3'), bg=CREAM)
     return im
 
 
@@ -439,6 +460,9 @@ def s24(t, D):  # Taos financiado vs Compass zero
              a=ease(t, t0, t0 + .3), bg=DARK)
         text(d, (x0 + 250, 915), h, font(44, 'Bold'), CREAM, anchor='mm', a=ease(t, t0, t0 + .3), bg=DARK)
         text(d, (x0 + 250, 970), s, font(34, 'Medium'), MUTED, anchor='mm', a=ease(t, t0, t0 + .3), bg=DARK)
+    photo(im, IMG + 'taos_3.jpg', (30, 560, 310, 760), radius=18, a=ease(t, D * .25, D * .25 + .3))
+    photo(im, IMG + 'compass_0.jpg', (1610, 560, 1890, 760), radius=18, a=ease(t, D * .45, D * .45 + .3))
+    photo_credit(d, cr('taos_3', 'compass_0'))
     c = ease(t, D * .65, D * .65 + .4)
     rrect(d, (720, 190, 1200, 280), 45, fill=mix(DARK, YELLOW, c))
     text(d, (960, 235), '~R$ 31 mil a mais', font(48, 'ExtraBold'), DARK, anchor='mm', a=c, bg=YELLOW)

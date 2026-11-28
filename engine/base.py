@@ -187,3 +187,50 @@ def arrow(d, p0, p1, col, width=8, head=26, prog=1.0):
            (x1 + head * math.cos(ang + 2.5), y1 + head * math.sin(ang + 2.5)),
            (x1 + head * math.cos(ang - 2.5), y1 + head * math.sin(ang - 2.5))]
     d.polygon(pts, fill=col)
+
+
+# ---------- fotos reais (Wikimedia Commons) ----------
+import json as _json
+import os as _os
+
+_photo_cache = {}
+
+
+def _load_photo(path):
+    if path not in _photo_cache:
+        _photo_cache[path] = Image.open(path).convert('RGB')
+    return _photo_cache[path]
+
+
+def photo(im, path, box, radius=28, zoom=1.0, a=1.0, bg=DARK):
+    """Cola a foto recortada (cover) dentro de box, com cantos arredondados e zoom lento."""
+    if a <= 0:
+        return
+    x0, y0, x1, y1 = [int(v) for v in box]
+    bw, bh = x1 - x0, y1 - y0
+    src = _load_photo(path)
+    sw, sh = src.size
+    s = max(bw / sw, bh / sh) * zoom
+    cw, ch = bw / s, bh / s
+    cx, cy = sw / 2, sh / 2
+    crop = src.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((bw, bh))
+    if a < 1:
+        crop = Image.blend(Image.new('RGB', (bw, bh), bg), crop, a)
+    mask = Image.new('L', (bw, bh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius, fill=255)
+    im.paste(crop, (x0, y0), mask)
+
+
+def credit_line(ep, names):
+    c = _json.load(open(f'media/{ep}/img/credits.json'))
+    parts = []
+    for n in names:
+        v = c[n]
+        lic = v['licenca'].replace('CC BY-SA', 'CC BY-SA').strip()
+        parts.append(f"{v['autor']} ({lic})")
+    return 'Fotos: ' + '; '.join(dict.fromkeys(parts)) + ' · Wikimedia Commons'
+
+
+def photo_credit(d, s, bg=DARK):
+    col = MUTED if bg == DARK else MUTED_L
+    d.text((W - 80, H - 30), s, font=font(20, 'Medium'), fill=col, anchor='ra')
