@@ -1,4 +1,5 @@
 name: tts
+# gera a narração pela API do HeyGen
 on:
   push:
     paths: ['tts_in/*.json']

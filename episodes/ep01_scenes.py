@@ -60,7 +60,7 @@ def s03(t, D):  # Brasil maior importador
         text(d, (200, y + 60), name, font(60, 'ExtraBold'), DARK if i == 0 else CREAM, anchor='lm', a=a,
              bg=col if i == 0 else DARK2)
     a = ease(t, .6, 1.2)
-    text(d, (1520, 440), '#1', font(150, 'DBlack'), YELLOW, anchor='mm', a=a, bg=DARK)
+    text(d, (1680, 440), '#1', font(150, 'DBlack'), YELLOW, anchor='mm', a=a, bg=DARK)
     source(d, 'Conselho Empresarial Brasil-China, via Tribuna PR · ordem do ranking, sem escala')
     brand(d)
     return im
@@ -180,7 +180,7 @@ def s10(t, D):  # dominó
         x0 = 120 + i * 600
         col = [GREEN, YELLOW, RED][i]
         rrect(d, (x0, 400, x0 + 480, 680), 32, fill=mix(DARK, col, a))
-        text(d, (x0 + 240, 540), s, font(52, 'ExtraBold'), DARK, anchor='mm', a=a, bg=col)
+        text(d, (x0 + 240, 540), s, font(44, 'ExtraBold'), DARK, anchor='mm', a=a, bg=col)
         if i < 2:
             arrow(d, (x0 + 495, 540), (x0 + 585, 540), CREAM, width=10, head=26,
                   prog=ease(t, t0 + .4, t0 + .9))
@@ -262,7 +262,7 @@ def s15(t, D):  # 25 mais procurados: -10,2 vs -4
     text(d, (160, 225), 'queda de preço em 12 meses, até agosto de 2026', font(36, 'Medium'), MUTED_L,
          a=ease(t, 0, .4), bg=CREAM)
     base = 380
-    scale = 1100 / 10.2
+    scale = 880 / 10.2
     for i, (lab, v, col, t0) in enumerate([('Tabela Fipe', 4.0, MUTED_L, D * .55), ('Preço negociado', 10.2, RED, D * .3)]):
         y = base + i * 230
         p = ease(t, t0, t0 + .9)
@@ -306,8 +306,8 @@ def s17(t, D):  # ranking 2025
         y = 330 + i * 190
         text(d, (160, y + 60), n_, font(52, 'Bold'), INK, anchor='lm', a=ease(t, t0, t0 + .3), bg=CREAM)
         if p > 0:
-            rrect(d, (800, y + 10, 800 + 46 * v * p, y + 110), 20, fill=RED)
-            text(d, (820 + 46 * v * p, y + 60), '−' + number(v * p) + '%', font(60, 'DBlack'), RED, anchor='lm', bg=CREAM)
+            rrect(d, (800, y + 10, 800 + 36 * v * p, y + 110), 20, fill=RED)
+            text(d, (820 + 36 * v * p, y + 60), '−' + number(v * p) + '%', font(60, 'DBlack'), RED, anchor='lm', bg=CREAM)
     source(d, 'Auto Avaliar, via Itatiaia', bg=CREAM)
     return im
 
@@ -433,17 +433,17 @@ def s24(t, D):  # Taos financiado vs Compass zero
     for i, (h, s, v, col, t0) in enumerate(cols):
         x0 = 330 + i * 760
         p = ease(t, t0, t0 + .9)
-        hb = 4.0 * v * p
+        hb = 2.6 * v * p
         rrect(d, (x0, 860 - hb, x0 + 500, 860), 24, fill=col) if hb > 30 else None
         text(d, (x0 + 250, 830 - hb - 40), f'~R$ {int(v * p)} mil', font(64, 'DBlack'), col, anchor='mm',
              a=ease(t, t0, t0 + .3), bg=DARK)
         text(d, (x0 + 250, 915), h, font(44, 'Bold'), CREAM, anchor='mm', a=ease(t, t0, t0 + .3), bg=DARK)
         text(d, (x0 + 250, 970), s, font(34, 'Medium'), MUTED, anchor='mm', a=ease(t, t0, t0 + .3), bg=DARK)
     c = ease(t, D * .65, D * .65 + .4)
-    rrect(d, (720, 250, 1200, 350), 50, fill=mix(DARK, YELLOW, c))
-    text(d, (960, 300), '~R$ 31 mil a mais', font(48, 'ExtraBold'), DARK, anchor='mm', a=c, bg=YELLOW)
+    rrect(d, (720, 190, 1200, 280), 45, fill=mix(DARK, YELLOW, c))
+    text(d, (960, 235), '~R$ 31 mil a mais', font(48, 'ExtraBold'), DARK, anchor='mm', a=c, bg=YELLOW)
     e = ease(t, D * .85, D * .85 + .3)
-    text(d, (W - 80, 120), 'Compare o custo final,\nnão a parcela', font(34, 'Bold'), YELLOW, anchor='ra', a=e, bg=DARK)
+    text(d, (W - 80, 190), 'Compare o custo final,\nnão a parcela', font(34, 'Bold'), YELLOW, anchor='ra', a=e, bg=DARK)
     source(d, 'Auto Avaliar, via Itatiaia (exemplo com entrada de R$ 88 mil)')
     return im
 
