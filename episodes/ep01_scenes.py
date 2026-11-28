@@ -495,7 +495,7 @@ def s27(t, D):  # opinião
             slide_text(d, (220, y), ln, font(64, 'ExtraBold'), col, t, t0, CREAM)
             y += 84
         y += 40
-    text(d, (220, 960), 'Opinião do canal', font(34, 'SemiBold'), MUTED_L, a=ease(t, .4, .8), bg=CREAM)
+    text(d, (220, 1000), 'Opinião do canal', font(34, 'SemiBold'), MUTED_L, a=ease(t, .4, .8), bg=CREAM)
     return im
 
 
