@@ -1,0 +1,29 @@
+name: align
+# tempo de cada palavra da narração (faster-whisper + alinhamento com o roteiro) para as legendas
+on:
+  push:
+    paths: ['align_in/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: align
+  cancel-in-progress: false
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q faster-whisper==1.0.3
+      - name: Alinhar
+        run: python3 -u tools/align.py
+      - name: Commit
+        run: |
+          git config user.name "align-bot"
+          git config user.email "actions@github.com"
+          git add -A media align_in
+          git diff --cached --quiet || git commit -m "tempos das palavras"
+          git pull --rebase -q && git push
