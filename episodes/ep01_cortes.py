@@ -17,7 +17,7 @@ def vcanvas(bg=DARK):
 def vsource(d, s, bg=DARK):
     col = MUTED if bg == DARK else MUTED_L
     for k, ln in enumerate(wrap('Fonte: ' + s, font(24, 'Medium'), 900)):
-        d.text((90, 1330 + k * 30), ln, font=font(24, 'Medium'), fill=col)
+        d.text((90, 1290 + k * 30), ln, font=font(24, 'Medium'), fill=col)
 
 
 def vbrand(d, bg=DARK):

@@ -43,7 +43,7 @@ def main():
                 t = n / FPS
                 im = fn(t, D)
                 from PIL import ImageDraw
-                legenda.draw(ImageDraw.Draw(im), words, t, m.VW / 2, 1440)
+                legenda.draw(ImageDraw.Draw(im), words, t, m.VW / 2, 1470)
                 p.stdin.write(im.tobytes())
             p.stdin.close(); p.wait()
             ap = f'{tmpdir}/a{k:02d}.wav'

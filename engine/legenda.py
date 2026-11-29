@@ -40,7 +40,7 @@ def phrases(words):
                 lines, test = 2, w.upper()
         cur.append(k)
         line = test
-        if w[-1] in '.?!:' and len(cur) >= 3:
+        if w[-1] in '.?!:':
             groups.append(cur); cur, lines, line = [], 1, ''
     if cur:
         groups.append(cur)
