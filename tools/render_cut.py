@@ -30,6 +30,11 @@ def main():
                 cache_t[sep] = json.load(open(f'episodes/{sep}/falas.json'))
             D = round((cache_d[sep][i] + GAP) * FPS) / FPS
             said = cache_t[sep][i]
+            wpath = f'media/{sep}/audio/{i:03d}.words.json'
+            from engine import legenda
+            words = json.load(open(wpath)) if os.path.exists(wpath) else legenda.estimate(said, D)
+            if not os.path.exists(wpath):
+                print('aviso: sem tempos de palavra para', sep, i, flush=True)
             vp = f'{tmpdir}/v{k:02d}.mp4'
             p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                                   '-s', f'{m.VW}x{m.VH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset',
@@ -38,7 +43,7 @@ def main():
                 t = n / FPS
                 im = fn(t, D)
                 from PIL import ImageDraw
-                m.caption(im, ImageDraw.Draw(im), said, t, D)
+                legenda.draw(ImageDraw.Draw(im), words, t, m.VW / 2, 1440)
                 p.stdin.write(im.tobytes())
             p.stdin.close(); p.wait()
             ap = f'{tmpdir}/a{k:02d}.wav'
