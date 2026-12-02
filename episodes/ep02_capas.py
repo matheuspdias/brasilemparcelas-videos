@@ -13,7 +13,7 @@ def big(d, y, s, size, col, stroke=None):
 
 # serviços
 im, d = vcanvas(DARK)
-photo(im, 'media/ep02/img/manicure_0.jpg', (60, 250, 1020, 790), radius=36)
+photo(im, 'media/ep02/img/nota_moeda.jpg', (60, 250, 1020, 790), radius=36)
 big(d, 900, 'SALÃO, ACADEMIA,', 84, CREAM)
 big(d, 1010, 'CONTADOR...', 110, CREAM)
 rrect(d, (90, 1110, 990, 1430), 40, fill=RED)
