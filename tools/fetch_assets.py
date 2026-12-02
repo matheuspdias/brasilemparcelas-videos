@@ -50,5 +50,14 @@ for f in sorted(glob.glob('assets_in/*.json')):
             time.sleep(0.5)
             if k >= n:
                 break
+    for key, u in spec.get('urls', {}).items():  # fotos com URL direta (ex.: Unsplash), com crédito informado
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u['url'], headers=UA), timeout=60) as r:
+                open(f'{out}/{key}.jpg', 'wb').write(r.read())
+            credits[key + '.jpg'] = {'titulo': u.get('titulo', key), 'autor': u['autor'], 'licenca': u['licenca'],
+                                     'pagina': u.get('pagina', '')}
+            print('ok', key, flush=True)
+        except Exception as e:
+            print('erro', key, e)
     json.dump(credits, open(cpath, 'w'), ensure_ascii=False, indent=1)
     os.remove(f)
