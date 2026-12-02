@@ -55,11 +55,9 @@ def s00(t, D):  # 30 dias: PIS e Cofins acabam, entra a CBS
     rrect(d, (160, 200, 760, 820), 40, fill=mix(DARK, CREAM, a))
     rrect(d, (160, 200, 760, 330), 40, fill=mix(DARK, RED, a))
     d.rectangle((160, 290, 760, 330), fill=mix(DARK, RED, a))
-    flip = ease(t, D * .12, D * .12 + .6)
-    mon, day, yr = ('DEZEMBRO', '2', '2026') if flip < .5 else ('JANEIRO', '1º', '2027')
+    mon, day, yr = 'JANEIRO', '1º', '2027'
     text(d, (460, 265), mon, font(56, 'DBlack'), CREAM, anchor='mm', a=a, bg=RED)
-    text(d, (460, 560), day, font(260, 'DBlack'), INK, anchor='mm', a=a * abs(flip * 2 - 1) if 0 < flip < 1 else a,
-         bg=CREAM)
+    text(d, (460, 560), day, font(260, 'DBlack'), INK, anchor='mm', a=a, bg=CREAM)
     text(d, (460, 750), yr, font(60, 'Bold'), MUTED_L, anchor='mm', a=a, bg=CREAM)
     text(d, (1000, 250), 'Deixam de existir:', font(48, 'SemiBold'), MUTED, a=ease(t, D * .2, D * .2 + .4), bg=DARK)
     for i, s in enumerate(['PIS', 'COFINS']):
