@@ -34,5 +34,17 @@
   "autor": "Wilfredo Rodríguez (Wilfredor)",
   "licenca": "CC0",
   "pagina": "https://commons.wikimedia.org/wiki/File:178_Rue_Aberdeen.jpg"
+ },
+ "cena_a.jpg": {
+  "titulo": "cena_a",
+  "autor": "gerada por IA (HeyGen)",
+  "licenca": "própria",
+  "pagina": ""
+ },
+ "cena_b.jpg": {
+  "titulo": "cena_b",
+  "autor": "gerada por IA (HeyGen)",
+  "licenca": "própria",
+  "pagina": ""
  }
 }
