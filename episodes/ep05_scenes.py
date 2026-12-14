@@ -39,7 +39,7 @@ def s01(t, D):
         c = ease(t, .2 + i * D * .07, .5 + i * D * .07)
         x0, y0 = 160 + (i % 3) * 540, 280 + (i // 3) * 260
         card(d, (x0, y0, x0 + 500, y0 + 210), CREAM, c)
-        up(d, (x0 + 80, y0 + 105), col, 70, c, WHITE)
+        up(d, (x0 + 80, y0 + 105), col, 70, c, CREAM)
         text(d, (x0 + 150, y0 + 105), s, font(44 if len(s) < 14 else 33, 'ExtraBold'), INK, anchor='lm', a=c, bg=WHITE)
     e = ease(t, D * .75, D * .75 + .4)
     text(d, (W / 2, 900), 'e quanto esse salário compra de verdade', font(48, 'ExtraBold'), MUTED_L, anchor='mm', a=e, bg=CREAM)
@@ -101,7 +101,7 @@ def s05(t, D):
         text(d, (x0 + 350, 450), m, font(84, 'DBlack'), col, anchor='mm', a=c, bg=WHITE)
         for k, ln in enumerate(s.split('\n')):
             text(d, (x0 + 350, 590 + k * 54), ln, font(35, 'Bold'), MUTED_L, anchor='mm', a=c, bg=WHITE)
-    arrow(d, (920, 530), (1000, 530), GREEN_D, width=14, head=40, prog=ease(t, D * .4, D * .4 + .4))
+    arrow(d, (920, 530), (1000, 530), GREEN_D, width=14, head=40, prog=ease(t, D * .5, D * .5 + .4))
     return im
 
 
