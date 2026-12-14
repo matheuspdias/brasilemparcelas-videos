@@ -18,6 +18,6 @@ B = ('mei', H2,
       ('ep05', 3, framed(S.s03, H2)), ('ep05c', 3, cta)])
 C = ('inss', H3,
      [('ep05c', 2, hook(['Aposentado', 'acima do mínimo?', 'Presta atenção'], RED)),
-      ('ep05', 7, framed(S.s07, H3)), ('ep05', 9, framed(S.s09, H3)), ('ep05', 8, framed(S.s08, H3)),
-      ('ep05', 18, framed(S.s18, H3)), ('ep05c', 3, cta)])
+      ('ep05', 7, framed(S.s07, H3)), ('ep05', 8, framed(S.s08, H3)), ('ep05', 9, framed(S.s09, H3)),
+      ('ep05', 20, framed(S.s20, H3)), ('ep05c', 3, cta)])
 CORTES = [A, B, C]
