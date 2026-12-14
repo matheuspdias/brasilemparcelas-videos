@@ -1,0 +1,38 @@
+{
+ "concessionaria.jpg": {
+  "titulo": "concessionaria",
+  "autor": "Vitaly Gariev",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/dDX_2W4Sa80"
+ },
+ "cozinha.jpg": {
+  "titulo": "cozinha",
+  "autor": "Vitaly Gariev",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/4XBvbznJFno"
+ },
+ "loja_celular.jpg": {
+  "titulo": "loja_celular",
+  "autor": "NSYS Group",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/ZvhZBzwmLic"
+ },
+ "sala_tv.jpg": {
+  "titulo": "sala_tv",
+  "autor": "Lukas Bato",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/9vWhrKcn2pE"
+ },
+ "onibus.jpg": {
+  "titulo": "onibus",
+  "autor": "Jonathan Borba",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/S9m-MEugwho"
+ },
+ "rua_noite.jpg": {
+  "titulo": "rua_noite",
+  "autor": "Shawn",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/2QPQH10uL2I"
+ }
+}
