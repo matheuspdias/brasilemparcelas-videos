@@ -4,7 +4,7 @@ from engine.base import RED, YELLOW, GREEN
 from episodes import ep06_scenes as S
 
 H1 = 'O "sem juros" que tem juros'
-H2 = 'Carro de R$ 75 mil por R$ 125 mil'
+H2 = 'O carro de R$ 125 mil'
 
 A = ('semjuros', H1,
      [('ep06c', 0, hook(['12x sem juros', 'tem juros,', 'sim'], YELLOW)),
