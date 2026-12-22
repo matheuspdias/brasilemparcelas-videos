@@ -1,0 +1,26 @@
+{
+ "eletricista.jpg": {
+  "titulo": "eletricista",
+  "autor": "Emmanuel Ikwuegbu",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/_2AlIm-F6pw"
+ },
+ "calculadora.jpg": {
+  "titulo": "calculadora",
+  "autor": "Towfiqu barbhuiya",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/JhevWHCbVyw"
+ },
+ "loja.jpg": {
+  "titulo": "loja",
+  "autor": "Jisun Han",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/QMtKYJe0s5Q"
+ },
+ "roupas.jpg": {
+  "titulo": "roupas",
+  "autor": "Yanhao Fang",
+  "licenca": "Unsplash License",
+  "pagina": "https://unsplash.com/photos/-_4WE1h5rws"
+ }
+}
