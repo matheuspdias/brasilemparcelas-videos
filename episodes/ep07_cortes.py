@@ -1,5 +1,5 @@
 """Cortes verticais (1080x1920) do ep07 para YouTube Shorts."""
-from episodes.ep02_cortes import framed, hook, cta
+from episodes.ep02_cortes import VW, VH, framed, hook, cta
 from engine.base import YELLOW, GREEN
 from episodes import ep07_scenes as S
 
