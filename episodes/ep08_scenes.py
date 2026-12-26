@@ -502,13 +502,13 @@ def s30(t, D):
     bg(im, 'media/ep02/img/congresso_0.jpg', t, D, top=.45, bottom=.92, start=.1)
     d = ImageDraw.Draw(im)
     a = ease(t, 0, .3)
-    text(d, (140, 200), 'a partir de 2 de fevereiro de 2027', font(50, 'Bold'), WHITE, anchor='lm', a=a, bg=BLK)
+    text(d, (140, 200), 'previsto para 1º de março de 2027', font(50, 'Bold'), WHITE, anchor='lm', a=a, bg=BLK)
     text(d, (140, 330), 'IPI', font(150, 'DBlack'), WHITE, anchor='lm', a=at(t, D, F(30, 'no lugar')), bg=BLK)
     p = at(t, D, F(30, 'no lugar'))
     if p > 0:
         d.line((130, 335, 130 + 270 * p, 325), fill=RED, width=14)
         arrow(d, (440, 330), (560, 330), YELLOW, width=14, head=40, prog=p)
-    text(d, (610, 330), 'Imposto Seletivo', font(130, 'DBlack'), YELLOW, anchor='lm', a=at(t, D, F(30, 'o Imposto')), bg=BLK)
+    text(d, (610, 330), 'Imposto Seletivo', font(130, 'DBlack'), YELLOW, anchor='lm', a=at(t, D, F(30, 'Imposto Seletivo')), bg=BLK)
     lower(d, ['"Compra agora, porque vai subir"', ('Calma.', YELLOW)], t, D, starts=[D * F(30, 'compra agora'), D * F(30, 'calma')], size=84, y=740)
     photo_credit(d, credit_line('ep02', ['congresso_0.jpg']), DARK)
     return im
