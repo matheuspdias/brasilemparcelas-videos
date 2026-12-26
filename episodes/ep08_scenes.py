@@ -13,10 +13,21 @@ CONTA = 'cálculo do canal; juros: Banco Central (out/2026); desvalorização: G
 SIM = 'simulação da Auto Avaliar, set/2026'
 
 
-def F(i, s, lead=.012):
-    """Fração do tempo em que o trecho s é falado na fala i."""
+_W = {}
+
+
+def F(i, s, lead=.15):
+    """Fração da cena em que o trecho s começa a ser falado na fala i (tempos reais das palavras)."""
+    if i not in _W:
+        w = json.load(open(f'media/ep08/audio/{i:03d}.words.json'))
+        dur = next(float(r.split('\t')[3]) for r in open('episodes/ep08/tts.tsv') if r.split('\t')[0] == str(i))
+        _W[i] = w, dur + .35
+    w, D = _W[i]
     k = FALAS[i].index(s)
-    return max(0, k / len(FALAS[i]) * .96 - lead)
+    n = len(FALAS[i][:k].split())
+    if k and FALAS[i][k - 1] != ' ':
+        n -= 1
+    return max(0, (w[n][1] - lead) / D)
 
 
 def bg(im, path, t, D, zoom=1.0, z=.07, top=.1, bottom=.9, start=.4):
