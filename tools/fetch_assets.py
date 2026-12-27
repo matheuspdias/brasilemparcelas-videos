@@ -30,6 +30,7 @@ for f in sorted(glob.glob('assets_in/*.json')):
                  'gsrlimit': 25, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1600,
                  'format': 'json'})
         pages = sorted(j.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+        print(key, 'resultados', len(pages), str(j)[:200] if not pages else [(plain(((p.get('imageinfo') or [{}])[0]).get('extmetadata', {}).get('LicenseShortName', {}).get('value')), ((p.get('imageinfo') or [{}])[0]).get('width')) for p in pages[:6]], flush=True)
         k = 0
         for p in pages:
             ii = (p.get('imageinfo') or [{}])[0]
