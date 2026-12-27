@@ -10,8 +10,13 @@ OK = re.compile(r'^(CC0|CC BY(-SA)? [0-9.]+|Public domain|PD.*)', re.I)
 
 def get(params):
     url = API + '?' + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return json.load(r)
+    for k in range(8):  # o Commons às vezes responde "too busy"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            j = json.load(r)
+        if 'error' not in j:
+            break
+        time.sleep(4 + 3 * k)
+    return j
 
 
 def plain(html):
